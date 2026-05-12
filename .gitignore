@@ -1,0 +1,10 @@
+# Self-signed dev certs
+cert.pem
+key.pem
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
