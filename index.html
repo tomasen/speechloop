@@ -3,22 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpeechLoop — auto-replay your speech</title>
+  <title>Listen to Yourself</title>
+  <meta name="description" content="Free English speaking practice in your browser. Speak naturally, hear yourself back, and improve — no signup, no app." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://looper.wordbook.cool/" />
+  <meta property="og:title" content="Listen to Yourself" />
+  <meta property="og:description" content="Free English speaking practice — in your browser." />
+  <meta property="og:image" content="https://looper.wordbook.cool/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Listen to Yourself — free English speaking practice" />
+  <meta property="og:site_name" content="Listen to Yourself" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Listen to Yourself" />
+  <meta name="twitter:description" content="Free English speaking practice — in your browser." />
+  <meta name="twitter:image" content="https://looper.wordbook.cool/og.png" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Listen" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0d1117" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main>
-    <h1>SpeechLoop</h1>
-    <p class="subtitle">
-      Speak naturally. The app waits until you've truly finished — not just
-      paused — then plays it back. No clicks needed once started.
+    <h1>Listen to Yourself</h1>
+    <p class="subtitle" id="prompt">
+      <span id="promptText">Speak something — anything — and hear yourself back.</span>
+      <button id="speakPrompt" class="ghost-btn speak-prompt" type="button" title="Hear it pronounced" aria-label="Hear it pronounced">🔊</button>
+      <cite id="promptCite"></cite>
     </p>
 
     <div id="orb" class="orb init">
       <div class="orb-inner"></div>
     </div>
 
-    <p id="status">Click anywhere to grant mic access</p>
+    <p class="status-line">
+      <span id="status">Click anywhere to grant mic access</span>
+      <button id="replayLast" class="ghost-btn replay-last" type="button" hidden title="Replay last recording" aria-label="Replay last recording">↻</button>
+    </p>
 
     <section class="panel">
       <div class="row">
@@ -69,6 +99,7 @@
     </details>
   </main>
 
+  <script src="prompts.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.14.0/dist/ort.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.17/dist/bundle.min.js"></script>
   <script src="app.js"></script>

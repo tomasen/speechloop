@@ -45,6 +45,7 @@ let captureProcessor, captureMute;
 let ringBuffer, ringWriteIdx = 0;
 let speechStartIdx = null;
 let pendingTimer = null;
+let lastSamples = null;
 let breathTimer = null;
 let loudnessTimer = null;
 let liveTimer = null;
@@ -439,6 +440,16 @@ function commitEnd(elapsedMs, hardCap, reason) {
 
   const samples = sliceRing(speechStartIdx, endIdx);
   speechStartIdx = null;
+  replay(samples);
+}
+
+function replay(samples) {
+  lastSamples = samples;
+  const replayBtn = $('replayLast');
+  if (replayBtn) {
+    replayBtn.hidden = false;
+    replayBtn.disabled = true;
+  }
   state = 'REPLAYING';
   setOrb('replaying');
   statusEl.textContent = `Replaying ${(samples.length / audioCtx.sampleRate).toFixed(1)} s…`;
@@ -449,6 +460,7 @@ function commitEnd(elapsedMs, hardCap, reason) {
     state = 'IDLE';
     setOrb('idle');
     statusEl.textContent = 'Listening — speak whenever you want.';
+    if (replayBtn) replayBtn.disabled = false;
   });
 }
 
@@ -476,3 +488,26 @@ document.body.addEventListener(
   },
   { once: true }
 );
+
+$('replayLast').addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (state !== 'IDLE' || !lastSamples) return;
+  replay(lastSamples);
+});
+
+$('speakPrompt').addEventListener('click', async (e) => {
+  e.stopPropagation();
+  if (state === 'SPEAKING' || state === 'PENDING' || state === 'REPLAYING') return;
+  if (!window.SpeechLoopPrompt) return;
+
+  const vadWasRunning = state === 'IDLE' && micVad;
+  if (vadWasRunning) micVad.pause();
+  const btn = $('speakPrompt');
+  btn.disabled = true;
+  try {
+    await window.SpeechLoopPrompt.speak();
+  } finally {
+    if (vadWasRunning) micVad.start();
+    btn.disabled = false;
+  }
+});

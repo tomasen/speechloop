@@ -40,6 +40,55 @@ h1 {
   margin: 0 0 40px;
   font-size: 15px;
   line-height: 1.5;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.subtitle:hover {
+  opacity: 0.85;
+}
+
+.subtitle cite {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.subtitle u {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  color: var(--text);
+}
+
+.ghost-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  padding: 2px 4px;
+  margin: 0 0 0 4px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.15s;
+  vertical-align: baseline;
+}
+
+.ghost-btn:hover:not(:disabled) {
+  opacity: 1;
+}
+
+.ghost-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.status-line {
+  margin: 16px 0;
 }
 
 .orb {
